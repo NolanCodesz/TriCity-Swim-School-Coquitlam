@@ -776,6 +776,76 @@
         text-align: center;
       }
     }
+    .reviews { background: linear-gradient(120deg, #e3f4ff, #f1f9ff); }
+    #review-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .review-viewport { overflow: clip visible; }
+    #review-list.sliding {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 36px) / 3);
+    }
+    .review {
+      margin: 0;
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    .review-stars { color: #da9518; letter-spacing: .12em; }
+    .review blockquote { margin: 14px 0 18px; }
+    .review.has-preview:not([hidden]) {
+      display: grid;
+      grid-template-rows: auto 1fr 2rem auto;
+      align-items: start;
+    }
+    .has-preview blockquote {
+      line-height: 1.55;
+      min-height: 6.2em;
+      margin-bottom: 0;
+    }
+    .has-preview:not(.expanded) blockquote {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+    }
+    .review-toggle {
+      grid-row: 3;
+      justify-self: start;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #176a9e;
+      font: inherit;
+      font-weight: 650;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .has-preview figcaption { grid-row: 4; }
+    .review figcaption { font-weight: 750; }
+    .review-controls { display: flex; gap: 8px; }
+    .review-controls[hidden] { display: none; }
+    .review-controls button {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .review-controls button:hover { background: var(--primary); }
+    @media (max-width: 760px) {
+      #review-list { grid-template-columns: 1fr; }
+      #review-list.sliding { grid-auto-columns: 100%; }
+    }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17966307935"></script>
@@ -965,6 +1035,52 @@
         </div>
       </section>
 
+      <section class="section reviews" aria-labelledby="reviews-title">
+        <div class="container">
+          <div class="section-head">
+            <h3 id="reviews-title">Reviews from parents and swimmers</h3>
+            <div class="review-controls" hidden>
+              <button type="button" aria-label="Previous reviews" aria-controls="review-list">‹</button>
+              <button type="button" aria-label="Next reviews" aria-controls="review-list">›</button>
+            </div>
+          </div>
+          <div class="review-viewport">
+          <div id="review-list" aria-live="polite">
+            <figure class="review">
+              <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“I put my 2 daughters in a 1 hour group lesson and coach nolan did an amazing job! Lessons were fun and entertaining. He was very knowledgeable. The pool was clean, heated, and has washrooms and showers! Highly Recommended!”</blockquote>
+              <figcaption>Jessie</figcaption>
+            </figure>
+            <figure class="review">
+              <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Very professional at teaching, was able to teach me the basics within one lesson. Would 100% recommend to others willing to learn how to swim!”</blockquote>
+              <figcaption>Johnny Cho</figcaption>
+            </figure>
+            <figure class="review">
+              <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Great swim school! Nolan is patient, encouraging, and explains each technique clearly. He makes lessons enjoyable and…”</blockquote>
+              <figcaption>John Wu</figcaption>
+            </figure>
+            <figure class="review">
+              <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“Great company great coaches. Nolan is so amazing very helpful and encouraging”</blockquote>
+              <figcaption>HYDO</figcaption>
+            </figure>
+            <figure class="review">
+              <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“We had a great experience with Coach Nolan through TriCity Swim! He was excellent and made every lesson fun, comfortable, and engaging. You can really tell that Nolan cares about his students and takes the time to work on their individual needs.”</blockquote>
+              <figcaption>Cyrus Ourmazdi</figcaption>
+            </figure>
+            <figure class="review">
+              <span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+              <blockquote>“My child had such a great experience with TriCity Swim. The instructor was patient, encouraging, and made the lesson fun from start to finish. You can tell they really care about helping kids feel comfortable and confident in the water. The pool in Coquitlam was clean, warm, and very well kept, which made the whole experience even better. As a parent, I also really appreciated the free parking and how easy everything was. I would definitely recommend TriCity Swim to anyone looking for kids swim lessons in Coquitlam.”</blockquote>
+              <figcaption>Zhi Ming Shen</figcaption>
+            </figure>
+          </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section">
         <div class="container">
           <div class="section-head">
@@ -1004,5 +1120,87 @@
       </div>
     </footer>
   </div>
+  <script>
+    const reviewList = document.querySelector('#review-list');
+    const reviews = Array.from(reviewList.children);
+    const controls = document.querySelector('.review-controls');
+    const mobileReviews = window.matchMedia('(max-width: 760px)');
+    let firstReview = 0;
+
+    const previews = reviews.map((review, index) => {
+      const quote = review.querySelector('blockquote');
+      const toggle = document.createElement('button');
+      quote.id = 'review-quote-' + index;
+      toggle.type = 'button';
+      toggle.className = 'review-toggle';
+      toggle.setAttribute('aria-controls', quote.id);
+      quote.after(toggle);
+      review.classList.add('has-preview');
+
+      function setExpanded(expanded) {
+        review.classList.toggle('expanded', expanded);
+        toggle.textContent = expanded ? 'See Less' : 'See More';
+        toggle.setAttribute('aria-expanded', String(expanded));
+      }
+
+      toggle.addEventListener('click', () => setExpanded(!review.classList.contains('expanded')));
+      return { review, quote, toggle, setExpanded };
+    });
+
+    function checkOverflow() {
+      for (const { review, quote, toggle } of previews) {
+        if (!review.hidden && !review.classList.contains('expanded')) {
+          toggle.hidden = quote.scrollHeight <= quote.clientHeight + 1;
+        }
+      }
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let slide;
+
+    function showReviews(step = 0) {
+      slide?.cancel();
+      const previous = firstReview;
+      firstReview = (firstReview + step + reviews.length) % reviews.length;
+      const visibleCount = mobileReviews.matches ? 1 : 3;
+      previews.forEach(preview => preview.setExpanded(false));
+
+      function render(start, count) {
+        const ordered = reviews.slice(start).concat(reviews.slice(0, start));
+        ordered.forEach((review, index) => { review.hidden = index >= count; });
+        reviewList.replaceChildren(...ordered);
+        checkOverflow();
+      }
+
+      reviewList.classList.remove('sliding');
+      if (!step || reducedMotion.matches) {
+        render(firstReview, visibleCount);
+        return;
+      }
+
+      // Keep the outgoing card in the row until the incoming card reaches its slot.
+      reviewList.classList.add('sliding');
+      render(step > 0 ? previous : firstReview, visibleCount + 1);
+      const [first, second] = reviewList.children;
+      const distance = second.offsetLeft - first.offsetLeft;
+      const positions = step > 0 ? [0, -distance] : [-distance, 0];
+      slide = reviewList.animate(
+        positions.map(x => ({ transform: 'translateX(' + x + 'px)' })),
+        { duration: 360, easing: 'cubic-bezier(.22,.68,.18,1)' }
+      );
+      slide.onfinish = () => {
+        reviewList.classList.remove('sliding');
+        render(firstReview, visibleCount);
+      };
+    }
+
+    controls.children[0].addEventListener('click', () => showReviews(-1));
+    controls.children[1].addEventListener('click', () => showReviews(1));
+    mobileReviews.addEventListener('change', () => showReviews());
+    showReviews();
+    controls.hidden = false;
+    new ResizeObserver(checkOverflow).observe(reviewList);
+    document.fonts.ready.then(checkOverflow);
+  </script>
 </body>
 </html>
