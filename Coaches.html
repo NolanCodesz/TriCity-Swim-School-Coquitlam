@@ -326,6 +326,37 @@
       .nav-actions { display: grid; grid-template-columns: 1fr; }
       .nav-actions .btn, .nav-actions .phone-chip { width: 100%; }
     }
+
+    /* Nolan's profile artwork stays behind the portrait and copy. */
+    .nolan-profile {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-bottom: 78px;
+    }
+    .profile-surf {
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .profile-surf {
+      bottom: -1px;
+      left: -6%;
+      width: 112%;
+      height: 102px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .profile-surf .swell { animation: profile-tide 8s ease-in-out infinite alternate; }
+      .profile-surf .foam { animation: profile-tide 6s ease-in-out -3s infinite alternate-reverse; }
+    }
+    @keyframes profile-tide {
+      from { transform: translate(-3%, 0); }
+      to { transform: translate(3%, 5px); }
+    }
+    @media (max-width: 640px) {
+      .nolan-profile { padding-bottom: 58px; }
+      .profile-surf { height: 73px; width: 170%; left: -36%; }
+    }
   </style>
 </head>
 <body>
@@ -362,7 +393,18 @@
       <section class="coach-section">
         <div class="container">
           <div class="coach-list">
-            <div class="coach-card">
+            <div class="coach-card nolan-profile">
+              <svg class="profile-surf" aria-hidden="true" focusable="false" viewBox="0 0 1200 102" preserveAspectRatio="none">
+                <g class="swell">
+                  <path fill="#c8efff" d="M0 32 Q85 0 188 32 T390 33 T601 33 T801 34 T1010 28 T1200 30 V110 H0Z"/>
+                  <path fill="#95e2f5" d="M0 53 Q82 82 195 48 T405 50 T626 49 T855 56 T1063 45 T1200 49 V110 H0Z"/>
+                </g>
+                <g class="foam">
+                  <path fill="#6fc6f7" stroke="white" stroke-width="5" d="M-8 65 Q93 28 201 66 T420 66 T635 66 T845 66 T1057 66 T1208 64 V120 H-8Z"/>
+                  <path fill="#4daeed" d="M0 86 Q95 53 220 88 T457 85 T682 82 T885 87 T1090 84 T1200 83 V120 H0Z"/>
+                  <path fill="none" stroke="white" stroke-opacity=".84" stroke-width="4" stroke-linecap="round" d="M112 56q19 1 38 6m12 4 5 2M495 60q28-8 53-4m389 1q24-3 47 2m14 4 7 2"/>
+                </g>
+              </svg>
               <div class="coach-photo-wrap">
                 <img class="coach-photo" src="coach-nolan.jpeg" alt="Coach Nolan standing beside a Jollibee display and giving two thumbs up." />
                 <div class="coach-badge">Coach Nolan</div>
@@ -388,37 +430,6 @@
                   <div class="detail-card">
                     <strong>Favourite food</strong>
                     <span>Fried chicken from Jollibee</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="coach-card">
-              <div class="coach-photo-wrap">
-                <img class="coach-photo" src="Anon.jpg" alt="Coach to be determined" />
-                <div class="coach-badge">...</div>
-              </div>
-              <div class="coach-content">
-                <div class="eyebrow">🏊 Coach Profile</div>
-                <h2></h2>
-                <p>.</p>
-                <p></p>
-                <div class="detail-grid">
-                  <div class="detail-card">
-                    <strong>Swimming background</strong>
-                    <span>...</span>
-                  </div>
-                  <div class="detail-card">
-                    <strong>Competitive experience</strong>
-                    <span>...</span>
-                  </div>
-                  <div class="detail-card">
-                    <strong>School</strong>
-                    <span>...</span>
-                  </div>
-                  <div class="detail-card">
-                    <strong>Favourite food</strong>
-                    <span>...</span>
                   </div>
                 </div>
               </div>
